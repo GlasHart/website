@@ -29,13 +29,11 @@
 
     /* black cat that peeks up over the copyright "ledge":
        pops up wide-eyed, eyes narrow while it looks around, blinks, ducks back down still narrow-eyed */
-    .peek {
-      width: 60px; height: 36px; margin: 3rem auto 0; overflow: hidden;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
+    .peek { position: relative; width: 100px; height: 52px; margin: 2rem auto 0; overflow: hidden; }
     .cat {
+      position: absolute; left: 50%; bottom: -20.8px; margin-left: -26px;   /* body sits below the ledge */
       display: block; overflow: visible;
-      transform: translateY(120%);
+      transform: translateY(64%);
       animation: peek 12s 1.5s infinite;
     }
     .cat .fur  { fill: #111116; }
@@ -43,6 +41,56 @@
     .cat .pupil { fill: #000; }
     .cat .glint { fill: #fff; }
     .cat .nose { fill: #c96b7c; }
+    .cat .bean { fill: #d98a9a; }
+    /* --- mouse play (driven by the script) ---
+       .hunt: the cursor woke it up, so narrow hunting eyes instead of the big round ones
+       .swat-left / .swat-right: cursor is close, so it stands up and swipes that way */
+    .peek.hunt .round  { opacity: 0 !important; }
+    .peek.hunt .almond { opacity: 1 !important; transform: scaleY(.6); }
+    .cat .almond { transform-box: view-box; transform-origin: 30px 27px; transition: transform .2s; }
+    .peek.hunt.look-left  .slits { transform: translateX(-1.3px) !important; }
+    .peek.hunt.look-right .slits { transform: translateX(1.3px) !important; }
+
+    .cat .lift { transition: transform .25s cubic-bezier(.2, 1.4, .5, 1); }
+    .peek.swat-left .lift, .peek.swat-right .lift { transform: translateY(-16px); }
+
+    /* each arm: shoulder (raises it) > swing (the swipe) > forearm (a little elbow) > wrist (curls the paw).
+       Cats paw from the shoulder and wrist, not the elbow. */
+    .cat .lean, .cat .shoulder, .cat .swing, .cat .forearm, .cat .wrist { transform-box: view-box; }
+    .cat .lean { transform-origin: 30px 60px; }
+    .cat .arm.left  .shoulder, .cat .arm.left  .swing { transform-origin: 15px 45px; }
+    .cat .arm.right .shoulder, .cat .arm.right .swing { transform-origin: 45px 45px; }
+    .cat .arm.left  .forearm { transform-origin: 15px 33px; }
+    .cat .arm.right .forearm { transform-origin: 45px 33px; }
+    .cat .arm.left  .wrist { transform-origin: 15px 22.5px; }
+    .cat .arm.right .wrist { transform-origin: 45px 22.5px; }
+    .cat .shoulder { transition: transform .25s cubic-bezier(.2, 1.3, .5, 1); }
+    .cat .arm.left  .shoulder { transform: rotate(-180deg); }    /* tucked down inside the body */
+    .cat .arm.right .shoulder { transform: rotate(180deg); }
+    .cat .arm.left  .forearm { transform: rotate(16deg); }
+    .cat .arm.right .forearm { transform: rotate(-16deg); }
+    .cat .arm.left  .wrist { transform: rotate(-35deg) scaleY(.9); }
+    .cat .arm.right .wrist { transform: rotate(35deg) scaleY(.9); }
+    .peek.swat-left  .arm.left  .shoulder { transform: rotate(-16deg); }
+    .peek.swat-right .arm.right .shoulder { transform: rotate(16deg); }
+
+    /* "pounce + bats": leans back with the paw cocked, lunges, and lands two quick curled taps */
+    .peek.swat-left  .lean { animation: lean-l 1.7s ease-in-out .2s infinite; }
+    .peek.swat-right .lean { animation: lean-r 1.7s ease-in-out .2s infinite; }
+    .peek.swat-left  .arm.left  .swing   { animation: swing-l 1.7s ease-in-out .2s infinite; }
+    .peek.swat-left  .arm.left  .forearm { animation: elbow-l 1.7s ease-in-out .2s infinite; }
+    .peek.swat-left  .arm.left  .wrist   { animation: wrist-l 1.7s ease-in-out .2s infinite; }
+    .peek.swat-right .arm.right .swing   { animation: swing-r 1.7s ease-in-out .2s infinite; }
+    .peek.swat-right .arm.right .forearm { animation: elbow-r 1.7s ease-in-out .2s infinite; }
+    .peek.swat-right .arm.right .wrist   { animation: wrist-r 1.7s ease-in-out .2s infinite; }
+    @keyframes lean-l  { 0%,100% { transform: translateY(2px) rotate(0); } 25% { transform: rotate(4deg); } 38%,58% { transform: translateY(-2px) rotate(-8deg); } 80% { transform: translateY(1px) rotate(-2deg); } }
+    @keyframes lean-r  { 0%,100% { transform: translateY(2px) rotate(0); } 25% { transform: rotate(-4deg); } 38%,58% { transform: translateY(-2px) rotate(8deg); } 80% { transform: translateY(1px) rotate(2deg); } }
+    @keyframes swing-l { 0%,100% { transform: rotate(0); } 25% { transform: rotate(8deg); } 38%,52% { transform: rotate(-46deg); } 45%,59% { transform: rotate(-22deg); } 80% { transform: rotate(-8deg); } }
+    @keyframes swing-r { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 38%,52% { transform: rotate(46deg); } 45%,59% { transform: rotate(22deg); } 80% { transform: rotate(8deg); } }
+    @keyframes elbow-l { 0%,100% { transform: rotate(16deg); } 25% { transform: rotate(22deg); } 38%,52% { transform: rotate(0); } 45%,59%,80% { transform: rotate(12deg); } }
+    @keyframes elbow-r { 0%,100% { transform: rotate(-16deg); } 25% { transform: rotate(-22deg); } 38%,52% { transform: rotate(0); } 45%,59%,80% { transform: rotate(-12deg); } }
+    @keyframes wrist-l { 0%,80%,100% { transform: rotate(-35deg) scaleY(.9); } 25% { transform: rotate(-65deg) scaleY(.85); } 38%,52% { transform: rotate(14deg); } 45%,59% { transform: rotate(-60deg) scaleY(.85); } }
+    @keyframes wrist-r { 0%,80%,100% { transform: rotate(35deg) scaleY(.9); } 25% { transform: rotate(65deg) scaleY(.85); } 38%,52% { transform: rotate(-14deg); } 45%,59% { transform: rotate(60deg) scaleY(.85); } }
     .cat .round  { animation: round 12s 1.5s infinite; }
     .cat .almond { opacity: 0; animation: almond 12s 1.5s infinite; }
     .cat .slits  { animation: look 12s 1.5s infinite ease-in-out; }
@@ -55,9 +103,9 @@
       }
     }
     @keyframes peek {
-      0%, 45%   { transform: translateY(120%); animation-timing-function: cubic-bezier(.2, 1.5, .5, 1); }
+      0%, 45%   { transform: translateY(64%); animation-timing-function: cubic-bezier(.2, 1.5, .5, 1); }
       49%, 92%  { transform: translateY(0); animation-timing-function: ease-in; }
-      96%, 100% { transform: translateY(120%); }
+      96%, 100% { transform: translateY(64%); }
     }
     /* round eyes on the way up, narrowing to almond slits to look around */
     @keyframes round {
@@ -81,8 +129,34 @@
       71%, 77%  { transform: translateX(1.3px); }
       79%, 100% { transform: translateX(0); }
     }
+    /* --- pokes (click / tap) ---
+       .happy-face: one poke, so happy ^ ^ eyes and a floating heart
+       .grumpy: poked too much, so ears flat and eyes wide while it ducks
+       .suspicious: peeking back up afterwards with narrow eyes */
+    .peek { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .cat .ears-flat, .cat .happy { display: none; }
+    .cat .happy { fill: none; stroke: #6fdc4f; stroke-width: 1.6; stroke-linecap: round; }
+    .peek.happy-face .happy { display: inline; }
+    .peek.happy-face .round, .peek.happy-face .almond { opacity: 0 !important; }
+    .peek.grumpy .ears-up { display: none; }
+    .peek.grumpy .ears-flat { display: inline; }
+    .peek.grumpy .round  { opacity: 1 !important; }
+    .peek.grumpy .almond { opacity: 0 !important; }
+    .peek.suspicious .round  { opacity: 0 !important; }
+    .peek.suspicious .almond { opacity: 1 !important; transform: scaleY(.45); }
+    .peek.suspicious.look-left  .slits { transform: translateX(-1.3px) !important; }
+    .peek.suspicious.look-right .slits { transform: translateX(1.3px) !important; }
+    .cat .heart { fill: #e0607a; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+    .peek.heart-on .heart { animation: heart 1.3s ease-out forwards; }
+    @keyframes heart {
+      0%   { opacity: 0; transform: translateY(6px) scale(.5); }
+      20%  { opacity: 1; transform: translateY(0) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-16px) scale(1); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .cat, .cat .round, .cat .almond, .cat .slits { animation: none; transform: none; }
+      .cat .arm, .cat .heart { display: none; }
+      .peek { cursor: default; }
     }
   </style>
 </head>
@@ -93,17 +167,148 @@
     <p>We're a 501(c)(3) nonprofit rescuing, fostering, and caring for animals. Our new website is on its way.</p>
     <p class="contact">Get in touch: <a href="mailto:glashartorg@gmail.com">glashartorg@gmail.com</a></p>
     <div class="peek" aria-hidden="true">
-      <svg class="cat" viewBox="0 0 60 36" width="52" height="31">
-        <path class="fur" d="M14 36 L14 20 L16 8 L25 16 Q30 15 35 16 L44 8 L46 20 L46 36 Z"/>
+      <svg class="cat" viewBox="0 0 60 60" width="52" height="52">
+        <g class="lift"><g class="lean">
+        <g class="arm left"><g class="shoulder"><g class="swing"><rect class="fur" x="11" y="31" width="8" height="17" rx="4"/><g class="forearm"><rect class="fur" x="11.5" y="21" width="7" height="15" rx="3.5"/><g class="wrist"><ellipse class="fur" cx="15" cy="20.2" rx="4.3" ry="3.4"/><circle class="fur" cx="12.2" cy="17.4" r="2.1"/><circle class="fur" cx="15.0" cy="16.4" r="2.1"/><circle class="fur" cx="17.8" cy="17.4" r="2.1"/><ellipse class="bean" cx="15" cy="21" rx="1.9" ry="1.4"/><circle class="bean" cx="12.2" cy="17.6" r=".85"/><circle class="bean" cx="15.0" cy="16.7" r=".85"/><circle class="bean" cx="17.8" cy="17.6" r=".85"/></g></g></g></g></g><g class="arm right"><g class="shoulder"><g class="swing"><rect class="fur" x="41" y="31" width="8" height="17" rx="4"/><g class="forearm"><rect class="fur" x="41.5" y="21" width="7" height="15" rx="3.5"/><g class="wrist"><ellipse class="fur" cx="45" cy="20.2" rx="4.3" ry="3.4"/><circle class="fur" cx="42.2" cy="17.4" r="2.1"/><circle class="fur" cx="45.0" cy="16.4" r="2.1"/><circle class="fur" cx="47.8" cy="17.4" r="2.1"/><ellipse class="bean" cx="45" cy="21" rx="1.9" ry="1.4"/><circle class="bean" cx="42.2" cy="17.6" r=".85"/><circle class="bean" cx="45.0" cy="16.7" r=".85"/><circle class="bean" cx="47.8" cy="17.6" r=".85"/></g></g></g></g></g>
+        <path class="fur ears-up" d="M14 30 L14 20 L16 8 L25 16 Q30 15 35 16 L44 8 L46 20 L46 30 Q47 38 51 44 L52 60 L8 60 L9 44 Q13 38 14 30 Z"/>
+        <path class="fur ears-flat" d="M14 30 L14 21 L8 15 L23 16.5 Q30 15.5 37 16.5 L52 15 L46 21 L46 30 Q47 38 51 44 L52 60 L8 60 L9 44 Q13 38 14 30 Z"/>
         <g class="round"><circle class="iris" cx="23.5" cy="27" r="4.4"/><circle class="pupil" cx="23.5" cy="27.5" r="2.6"/><circle class="glint" cx="24.9" cy="25.6" r="1.2"/><circle class="glint" cx="22.6" cy="28.8" r=".5"/><circle class="iris" cx="36.5" cy="27" r="4.4"/><circle class="pupil" cx="36.5" cy="27.5" r="2.6"/><circle class="glint" cx="37.9" cy="25.6" r="1.2"/><circle class="glint" cx="35.6" cy="28.8" r=".5"/></g>
         <g class="almond">
           <ellipse class="iris" cx="23.5" cy="27" rx="3.6" ry="2.4"/><ellipse class="iris" cx="36.5" cy="27" rx="3.6" ry="2.4"/>
           <g class="slits"><rect class="pupil" x="22.9" y="25" width="1.2" height="4" rx=".6"/><rect class="pupil" x="35.9" y="25" width="1.2" height="4" rx=".6"/></g>
         </g>
         <path class="nose" d="M28.5 31.2 h3 l-1.5 1.8 z"/>
+        <path class="happy" d="M20 28.5 q3.5 -4.5 7 0 M33 28.5 q3.5 -4.5 7 0"/>
+        </g></g>
+        <path class="heart" d="M30 7 c-1.6 -2.8 -5.5 -1.6 -5.5 1.1 c0 2.8 5.5 5.6 5.5 5.6 s5.5 -2.8 5.5 -5.6 c0 -2.7 -3.9 -3.9 -5.5 -1.1 z"/>
       </svg>
     </div>
     <small>&copy; 2026 GlasHart</small>
   </main>
+  <script>
+    // Cat interactions.
+    //  - Mouse nearby (desktop): pops up eyeing the cursor; when close, stands up and swipes at it.
+    //  - Poke (click / tap): happy squint and a heart. Poke 3+ times quickly: grumpy, ducks, peeks back suspicious.
+    //  - Tap the empty ledge while it's hidden: it pops up.
+    (() => {
+      const peek = document.querySelector('.peek');
+      if (!peek || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cat = peek.querySelector('.cat'), lift = cat.querySelector('.lift');
+      const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const LOOP = 12000, DELAY = 1500;               // must match the CSS animation timing
+      const loopAnims = () => cat.getAnimations({ subtree: true })
+        .filter(a => ['peek', 'round', 'almond', 'look'].includes(a.animationName));
+      const where = () => {                           // how far through the 12s loop we are, 0..1
+        const a = loopAnims()[0];
+        if (!a || a.currentTime < DELAY) return 0;    // still in the initial delay: hidden
+        return ((a.currentTime - DELAY) % LOOP) / LOOP;
+      };
+      const isUp = () => { const f = where(); return f > 0.49 && f < 0.92; };
+      const seek = (f, play) => loopAnims().forEach(a => {
+        a.currentTime = DELAY + LOOP * f; play ? a.play() : a.pause();
+      });
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const move = (from, to, ms, easing) => lift.animate(
+        [{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }],
+        { duration: ms, easing, fill: 'forwards' }).finished;
+      const MOUSE = ['hunt', 'swat-left', 'swat-right', 'look-left', 'look-right'];
+
+      let alert = false, busy = false, settle, x = 0, y = 0, queued = false, side = 'right';
+
+      // ---------- mouse play ----------
+      function notice() {                             // pop up (if hidden) with narrow hunting eyes
+        alert = true;
+        peek.classList.add('hunt');
+        if (isUp()) seek(0.6, false);
+        else { seek(0.45, true); settle = setTimeout(() => seek(0.6, false), 700); }
+      }
+      function forget() {                             // duck back down and resume the normal loop
+        alert = false; clearTimeout(settle);
+        peek.classList.remove('swat-left', 'swat-right');
+        setTimeout(() => {                            // let it sit back down before ducking
+          if (alert || busy) return;
+          peek.classList.remove(...MOUSE);
+          seek(0.92, true);
+        }, 250);
+      }
+      function update() {
+        queued = false;
+        if (busy) return;
+        const r = peek.getBoundingClientRect();
+        const dx = x - (r.left + r.width / 2), dy = y - (r.bottom - 12), d = Math.hypot(dx, dy);
+        if (!alert && d < 130) notice();
+        else if (alert && d > 170) return forget();
+        if (!alert) return;
+        if (dx < -10) side = 'left'; else if (dx > 10) side = 'right';   // small dead zone so it doesn't flip-flop
+        peek.classList.toggle('look-left', side === 'left');
+        peek.classList.toggle('look-right', side === 'right');
+        const close = d < 95;
+        peek.classList.toggle('swat-left', close && side === 'left');
+        peek.classList.toggle('swat-right', close && side === 'right');
+      }
+      if (canHover) {
+        addEventListener('mousemove', e => {
+          x = e.clientX; y = e.clientY;
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        document.documentElement.addEventListener('mouseleave', () => alert && !busy && forget());
+      }
+
+      // ---------- pokes ----------
+      let pokes = [], mood = null, happyTimer;
+      function startReacting() {                      // pause the loop and mouse play while it reacts
+        busy = true; alert = false; clearTimeout(settle);
+        peek.classList.remove(...MOUSE);
+        seek(0.6, false);                             // sitting up, loop paused
+      }
+      function doneReacting() {
+        mood = null;
+        lift.getAnimations().forEach(a => a.cancel());
+        busy = false;
+        if (canHover) update();                       // mouse still nearby? go back to hunting
+        if (!alert) seek(0.62, true);                 // otherwise finish the look-around and duck
+      }
+      function happy() {
+        if (!mood) startReacting();
+        mood = 'happy';
+        peek.classList.remove('heart-on'); void peek.offsetWidth;   // restart the heart for each poke
+        peek.classList.add('happy-face', 'heart-on');
+        clearTimeout(happyTimer);
+        happyTimer = setTimeout(() => { peek.classList.remove('happy-face', 'heart-on'); doneReacting(); }, 1400);
+      }
+      async function grumpy() {
+        clearTimeout(happyTimer);
+        peek.classList.remove('happy-face', 'heart-on');
+        if (!mood) startReacting();
+        mood = 'grumpy';
+        peek.classList.add('grumpy');
+        await move(0, 44, 220, 'ease-in');            // ducks fast
+        await wait(1800);
+        peek.classList.remove('grumpy');
+        peek.classList.add('suspicious', 'look-left');
+        await move(44, 6, 1400, 'ease-out');          // slowly peeks back, just the eyes
+        await wait(700);
+        peek.classList.replace('look-left', 'look-right');
+        await wait(800);
+        peek.classList.remove('look-right');
+        await move(6, 0, 300, 'ease-out');
+        await wait(400);
+        peek.classList.remove('suspicious');
+        doneReacting();
+      }
+      function poke() {
+        if (mood === 'grumpy') return;                // sulking, ignore
+        if (!mood && !alert && !isUp()) {             // hidden: a tap just calls it up
+          seek(0.45, true);
+          return;
+        }
+        const now = performance.now();
+        pokes = pokes.filter(t => now - t < 2000).concat(now);
+        if (pokes.length >= 3) { pokes = []; grumpy(); } else happy();
+      }
+      peek.addEventListener('click', poke);
+      peek.nextElementSibling?.addEventListener('click', poke);   // the copyright "ledge"
+    })();
+  </script>
 </body>
 </html>
