@@ -22,7 +22,68 @@
     p { margin: 0 0 1rem; }
     .contact { margin-top: 2rem; }
     a { color: var(--accent); text-underline-offset: .2em; }
-    small { display: block; margin-top: 3rem; opacity: .6; font-size: .8rem; }
+    small {
+      display: block; width: fit-content; margin: 0 auto; padding-top: .4rem;
+      border-top: 2px solid; opacity: .6; font-size: .8rem;
+    }
+
+    /* black cat that peeks up over the copyright "ledge":
+       pops up wide-eyed, eyes narrow while it looks around, blinks, ducks back down still narrow-eyed */
+    .peek {
+      width: 60px; height: 36px; margin: 3rem auto 0; overflow: hidden;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .cat {
+      display: block; overflow: visible;
+      transform: translateY(120%);
+      animation: peek 12s 1.5s infinite;
+    }
+    .cat .fur  { fill: #111116; }
+    .cat .iris { fill: #6fdc4f; }
+    .cat .pupil { fill: #000; }
+    .cat .glint { fill: #fff; }
+    .cat .nose { fill: #c96b7c; }
+    .cat .round  { animation: round 12s 1.5s infinite; }
+    .cat .almond { opacity: 0; animation: almond 12s 1.5s infinite; }
+    .cat .slits  { animation: look 12s 1.5s infinite ease-in-out; }
+    /* on the dark background, give the black cat a faint edge so it doesn't vanish */
+    @media (prefers-color-scheme: dark) {
+      .cat .fur { fill: #050507; }
+      .cat {
+        filter: drop-shadow(1px 0 0 #5a524c) drop-shadow(-1px 0 0 #5a524c)
+                drop-shadow(0 -1px 0 #5a524c);
+      }
+    }
+    @keyframes peek {
+      0%, 45%   { transform: translateY(120%); animation-timing-function: cubic-bezier(.2, 1.5, .5, 1); }
+      49%, 92%  { transform: translateY(0); animation-timing-function: ease-in; }
+      96%, 100% { transform: translateY(120%); }
+    }
+    /* round eyes on the way up, narrowing to almond slits to look around */
+    @keyframes round {
+      0%, 55%   { opacity: 1; }
+      57.5%     { opacity: 0; }
+      97%       { opacity: 0; }   /* stays narrow until it's out of sight */
+      98%, 100% { opacity: 1; }
+    }
+    @keyframes almond {
+      0%, 55%   { opacity: 0; }
+      57.5%     { opacity: 1; }
+      82.6%     { opacity: 1; }
+      83.2%     { opacity: 0; }   /* blink */
+      84%       { opacity: 1; }
+      97%       { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+    @keyframes look {
+      0%, 61%   { transform: translateX(0); }
+      63%, 69%  { transform: translateX(-1.3px); }
+      71%, 77%  { transform: translateX(1.3px); }
+      79%, 100% { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cat, .cat .round, .cat .almond, .cat .slits { animation: none; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -31,6 +92,17 @@
     <p class="tag">Helping and fostering animals in need.</p>
     <p>We're a 501(c)(3) nonprofit rescuing, fostering, and caring for animals. Our new website is on its way.</p>
     <p class="contact">Get in touch: <a href="mailto:glashartorg@gmail.com">glashartorg@gmail.com</a></p>
+    <div class="peek" aria-hidden="true">
+      <svg class="cat" viewBox="0 0 60 36" width="52" height="31">
+        <path class="fur" d="M14 36 L14 20 L16 8 L25 16 Q30 15 35 16 L44 8 L46 20 L46 36 Z"/>
+        <g class="round"><circle class="iris" cx="23.5" cy="27" r="4.4"/><circle class="pupil" cx="23.5" cy="27.5" r="2.6"/><circle class="glint" cx="24.9" cy="25.6" r="1.2"/><circle class="glint" cx="22.6" cy="28.8" r=".5"/><circle class="iris" cx="36.5" cy="27" r="4.4"/><circle class="pupil" cx="36.5" cy="27.5" r="2.6"/><circle class="glint" cx="37.9" cy="25.6" r="1.2"/><circle class="glint" cx="35.6" cy="28.8" r=".5"/></g>
+        <g class="almond">
+          <ellipse class="iris" cx="23.5" cy="27" rx="3.6" ry="2.4"/><ellipse class="iris" cx="36.5" cy="27" rx="3.6" ry="2.4"/>
+          <g class="slits"><rect class="pupil" x="22.9" y="25" width="1.2" height="4" rx=".6"/><rect class="pupil" x="35.9" y="25" width="1.2" height="4" rx=".6"/></g>
+        </g>
+        <path class="nose" d="M28.5 31.2 h3 l-1.5 1.8 z"/>
+      </svg>
+    </div>
     <small>&copy; 2026 GlasHart</small>
   </main>
 </body>
